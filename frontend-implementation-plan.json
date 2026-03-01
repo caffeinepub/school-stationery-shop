@@ -1,0 +1,138 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "School Stationery & Requirements Shop Frontend",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Build product listing home page with category filtering and search",
+      "acceptanceCriteria": [
+        "Home page shows all products in a responsive grid",
+        "Category filter tabs/sidebar allows filtering by each category",
+        "Search bar filters products by name in real time",
+        "Each product card shows image, name, category, price, and Add to Cart button",
+        "Clicking Add to Cart updates the cart count in the header"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductListingPage.tsx",
+          "operation": "create",
+          "description": "Create the home page displaying all products in a responsive grid with category filter tabs (Notebooks & Diaries, Pens & Pencils, Geometry & Math Sets, School Bags, Art Supplies, Erasers & Sharpeners), real-time name search bar, and product cards showing image, name, category badge, price, and Add to Cart button. Use backend getProducts() and getProductsByCategory() queries. Implement local cart state management that updates header cart count. Wire generated category banner images from frontend/public/assets/generated/category-notebooks.dim_400x300.png, category-pens.dim_400x300.png, category-geometry.dim_400x300.png, category-bags.dim_400x300.png, category-art.dim_400x300.png, and category-erasers.dim_400x300.png as section headers or hero elements."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable product card component that displays product image, name, category badge, price, and Add to Cart button. Accept product prop and onAddToCart callback. Style with rounded corners consistent with the school theme."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create a header component displaying the shop name 'Scholar Shop', a cart icon with dynamic item count badge, and navigation links. Accept cartItemCount prop. Style with forest green and golden yellow accents on cream/off-white background."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ProductListingPage as the home route (/), include Header component at the top of the layout with cart count state passed from a shared cart context or state manager, and set up React Router for navigation to cart and checkout pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build shopping cart page with quantity controls and totals",
+      "acceptanceCriteria": [
+        "Cart page lists all added items with product name, unit price, quantity, and line total",
+        "Quantity can be incremented or decremented per item",
+        "Items can be individually removed",
+        "Grand total is displayed and updates reactively",
+        "Proceed to Checkout button is visible and navigates to checkout"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create a cart page listing all cart items with product name, unit price, quantity controls (increment, decrement buttons), remove button, line totals, and grand total. Include a Proceed to Checkout button navigating to /checkout. Manage cart state locally or via context, updating quantities and totals reactively."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create a custom hook managing cart state: add item, remove item, update quantity, clear cart, and compute totals. Provide cart items array and cart total. Use React state or context for persistence across pages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register /cart route pointing to CartPage component in the React Router configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build checkout and order confirmation flow",
+      "acceptanceCriteria": [
+        "Checkout page shows final list of items and total before placing order",
+        "Place Order button calls the backend checkout() function",
+        "Order confirmation screen displays the order ID and timestamp",
+        "Continue Shopping button returns the user to the product listing page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create a checkout page displaying a review of cart items and grand total. Include a Place Order button that calls backend.checkout(cartItems) and navigates to order confirmation on success. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create an order confirmation page displaying the order ID, timestamp (from CheckoutResponse), and a Continue Shopping button navigating back to /. Accept order details via route state or query params from CheckoutPage."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register /checkout and /order-confirmation routes pointing to CheckoutPage and OrderConfirmationPage components in the React Router configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply vibrant school-themed visual design with consistent styling",
+      "acceptanceCriteria": [
+        "Color palette uses cream/off-white background, forest green primary, golden yellow accent",
+        "Header is present on all pages with shop logo/name, cart icon showing item count",
+        "Product cards and buttons are consistently styled with rounded corners",
+        "Typography is legible and consistent across all pages",
+        "Layout is responsive and usable on both desktop and mobile viewports"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS custom properties for the school theme: cream/off-white background (#FFF8E7 or similar), forest green primary (#2D6A4F), golden yellow accent (#F4A261). Apply base typography styles for legibility and consistency. Ensure responsive layout rules for mobile and desktop viewports."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors: cream, forestGreen, goldenYellow. Configure rounded corners as default for cards and buttons. Ensure responsive breakpoints align with design requirements."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Ensure Header component uses the defined color palette (forest green, golden yellow on cream background) and is included on all pages via App.tsx layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Render generated category illustration images as static assets",
+      "acceptanceCriteria": [
+        "Category images are loaded from /assets/generated/ path",
+        "Each category section or card uses its corresponding generated image"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductListingPage.tsx",
+          "operation": "modify",
+          "description": "Wire category banner images as static assets: use frontend/public/assets/generated/category-notebooks.dim_400x300.png for Notebooks & Diaries section, category-pens.dim_400x300.png for Pens & Pencils, category-geometry.dim_400x300.png for Geometry & Math Sets, category-bags.dim_400x300.png for School Bags, category-art.dim_400x300.png for Art Supplies, and category-erasers.dim_400x300.png for Erasers & Sharpeners. Display each image as a banner or card header for the corresponding category. Also include the hero banner frontend/public/assets/generated/shop-hero-banner.dim_1200x400.png at the top of the page."
+        }
+      ]
+    }
+  ]
+}

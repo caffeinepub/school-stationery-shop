@@ -1,0 +1,109 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-product-listing-page-as-the-home-page-with-a-category-filter-sidebar-tab-bar-display-product-cards-showing-product-image-name-category-badge-price-and-an-add-to-cart-button-support-searching-products-by-name",
+      "featureTitle": "Build a product listing page as the home page with a category filter sidebar/tab bar. Display product cards showing product image, name, category badge, price, and an Add to Cart button. Support searching products by name.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/ProductListingPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-shopping-cart-page-drawer-that-lists-all-cart-items-with-their-quantity-controls-increment-decrement-remove-shows-line-item-totals-and-displays-the-cart-grand-total-include-a-proceed-to-checkout-button",
+      "featureTitle": "Build a shopping cart page/drawer that lists all cart items with their quantity controls (increment, decrement, remove), shows line item totals, and displays the cart grand total. Include a Proceed to Checkout button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/pages/CartPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-checkout-and-order-summary-page-show-a-review-of-cart-items-total-amount-and-a-place-order-button-on-successful-order-placement-display-an-order-confirmation-screen-with-the-order-id-and-a-continue-shopping-button",
+      "featureTitle": "Build a checkout and order summary page. Show a review of cart items, total amount, and a Place Order button. On successful order placement, display an order confirmation screen with the order ID and a Continue Shopping button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-vibrant-school-themed-visual-design-warm-cream-off-white-background-with-accents-in-forest-green-and-golden-yellow-rounded-card-components-playful-but-clean-typography-and-a-consistent-header-with-the-shop-name-cart-icon-with-item-count-and-navigation-links",
+      "featureTitle": "Apply a vibrant, school-themed visual design: warm cream/off-white background with accents in forest green and golden yellow, rounded card components, playful but clean typography, and a consistent header with the shop name, cart icon with item count, and navigation links.",
+      "files": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-generated-product-category-illustration-images-from-frontend-public-assets-generated-as-static-assets-on-the-product-listing-page-one-banner-image-for-each-major-category",
+      "featureTitle": "Render generated product category illustration images from frontend/public/assets/generated as static assets on the product listing page — one banner image for each major category.",
+      "files": [
+        "frontend/src/pages/ProductListingPage.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

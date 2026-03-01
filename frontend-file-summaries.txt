@@ -1,0 +1,14 @@
+{
+  "frontend/src/index.css": "Global styles with school-themed OKLCH color system — forest green primary, golden yellow accent, cream background — plus Nunito and Fredoka One font imports.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Nunito/Fredoka One fonts, school-themed color tokens (forest, golden, cream), custom shadows, and border radius utilities.",
+  "frontend/src/hooks/useCart.ts": "Custom hook managing local cart state with add, remove, update quantity, clear, and total computation; also converts entries to backend CartItem format.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching all products, products by category, and a checkout mutation using the correct `__kind__` discriminant for type narrowing on the backend result.",
+  "frontend/src/contexts/CartContext.tsx": "React context provider wrapping useCart hook to share cart state across all pages without prop drilling.",
+  "frontend/src/components/Header.tsx": "Sticky header with Scholar Shop branding, navigation links, cart icon with animated item count badge, and responsive mobile menu.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card showing category image, name, category badge, stock count, price, and Add to Cart button with out-of-stock handling.",
+  "frontend/src/pages/ProductListingPage.tsx": "Home page with hero banner, real-time search, category filter tabs, category banners, and a responsive product grid with loading skeletons.",
+  "frontend/src/pages/CartPage.tsx": "Shopping cart page listing items with quantity controls, remove buttons, line totals, order summary sidebar, and Proceed to Checkout navigation.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout review page showing order items, grand total, error handling, and a Place Order button that calls the backend checkout mutation.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page displaying order ID, date, itemized list, total paid, and a Continue Shopping button.",
+  "frontend/src/App.tsx": "Root app component with CartProvider, page-based navigation state machine, Header, page renderer, and footer with attribution."
+}

@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko actor implementing a school stationery shop backend with product listing, category filtering, cart checkout with stock validation, and a seeded product catalog.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features (product listing, cart, checkout, visual design) to their source files, components, and test IDs with confidence ratings.",
+  "frontend-file-summaries.txt": "JSON dictionary of one-sentence summaries for each frontend source file, describing their roles in the school stationery shop UI.",
+  "frontend/index.css": "Tailwind base CSS file defining OKLCH-based CSS custom properties for light and dark theme color tokens including background, primary, accent, and chart colors.",
+  "frontend/index.html": "Minimal HTML entry point titled 'School Stationery Shop' that mounts the React app into a root div via the main.tsx module script.",
+  "frontend/src/App.tsx": "Root React component implementing a page-based navigation state machine across home, cart, checkout, and order-confirmation pages, wrapped in CartProvider with a persistent header and footer.",
+  "frontend/src/components/Header.tsx": "Sticky app header with Scholar Shop branding, desktop/mobile navigation links, and a cart icon button displaying an animated item count badge.",
+  "frontend/src/components/ProductCard.tsx": "Renders a single product card with category image, price, stock quantity, and an 'Add to Cart' button, with out-of-stock overlay support.",
+  "frontend/src/contexts/CartContext.tsx": "Provides a React context wrapping the useCart hook, exposing cart state and actions (add, remove, update, clear) to the component tree.",
+  "frontend/src/hooks/useActor.ts": "Creates and caches an ICP backend actor (authenticated or anonymous) using React Query, invalidating dependent queries when the identity changes.",
+  "frontend/src/hooks/useCart.ts": "Manages local cart state with add, remove, update, and clear operations, computing totals and converting entries to CartItem format.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity authentication via AuthClient, providing login/logout functions and identity state through a React context and hook.",
+  "frontend/src/hooks/useQueries.ts": "Exports React Query hooks for fetching all products, products by category, and submitting a checkout mutation against the ICP backend actor.",
+  "frontend/src/index.css": "Defines global Tailwind CSS styles and CSS custom properties for a school-themed design system with light and dark mode color tokens.",
+  "frontend/src/main.tsx": "Entry point that mounts the React app wrapped with QueryClientProvider and InternetIdentityProvider.",
+  "frontend/src/pages/CartPage.tsx": "Displays the shopping cart page with item list, quantity controls, remove buttons, and an order summary with checkout navigation.",
+  "frontend/src/pages/CheckoutPage.tsx": "Checkout page that displays cart items with images, quantities, and totals, then submits the order via a mutation hook and navigates to the order confirmation page on success.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page that shows the placed order's ID, date, itemized list, and total paid, with a button to continue shopping.",
+  "frontend/src/pages/ProductListingPage.tsx": "Product listing home page with a hero banner, category filter tabs, search input, and a responsive grid of product cards with add-to-cart functionality.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending the theme with custom fonts (Nunito, Fredoka One), OKLCH-based color tokens for a school theme (forest green, golden yellow, cream), and custom border radii and shadows.",
+  "project_state.json": "Project state metadata describing the school stationery shop app, its implemented features, required image assets, and architectural notes at schema version 1.0.0."
+}

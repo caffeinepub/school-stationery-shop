@@ -1,0 +1,85 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T02:13:01.091Z",
+  "summary": "The diff implements most of the required features for the School Stationery Shop. The backend provides product listing, category filtering, and a checkout function. The frontend covers product listing, cart, checkout, and order confirmation pages with school-themed design. However, several specific backend requirements from the spec are missing or diverge significantly: the backend uses a single checkout() function instead of the specified cart persistence methods (addToCart, removeFromCart, updateCartItem, getCart, clearCart), there is no getOrders()/placeOrder() with server-side order persistence, no getProductById query, and the cart is managed entirely client-side rather than persisted per-session in the backend.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend actor exposes a query to get a single product by ID",
+      "reason": "The backend only exposes getProducts() and getProductsByCategory(). No getProduct(id) or similar single-product-by-ID query is visible in the diff.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Implement a shopping cart in the backend with addToCart, removeFromCart, updateCartItem, getCart, clearCart persisted per principal/session",
+      "reason": "The backend has no server-side cart. All cart state is managed client-side in useCart.ts. The backend only exposes a stateless checkout() that accepts a cart array. None of the required backend cart mutation/query methods are implemented in main.mo.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "placeOrder() creates a saved order record with order date, items snapshot, and total; getOrders() returns past orders; cart is cleared after successful order",
+      "reason": "The backend uses checkout() which does not persist orders to stable storage. There is no getOrders() query exposed. Server-side order persistence is absent.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Order confirmation screen displays the order ID and timestamp from the order record",
+      "reason": "The OrderConfirmationPage displays a timestamp generated client-side via new Date() rather than from a backend order record. The backend CheckoutResponse type does not include a timestamp field.",
+      "evidence": [
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Stock quantity is decremented on the backend after checkout",
+      "reason": "The backend checkout() function updates product stock quantities after order placement. This was not requested in any requirement.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Server-side stock validation before checkout",
+      "reason": "The backend validates that cart item quantities do not exceed product stock before completing checkout. This server-side stock validation was not specified in any requirement.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/ProductCard.tsx",
+    "frontend/src/contexts/CartContext.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCart.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/OrderConfirmationPage.tsx",
+    "frontend/src/pages/ProductListingPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "kind": "build_request",
+  "title": "School Stationery & Requirements Shop",
+  "projectName": "Scholar Shop",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model and actor with school stationery product records containing fields: id, name, description, category, price, stock quantity, and image filename. Seed the store with at least 20 school-related items across categories including Notebooks & Diaries, Pens & Pencils, Geometry & Math Sets, School Bags, Art Supplies, and Erasers & Sharpeners.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Standard requirement shop & stationery",
+          "school se related item ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend actor exposes a query to list all products",
+        "Backend actor exposes a query to list products filtered by category",
+        "Backend actor exposes a query to get a single product by ID",
+        "At least 20 seeded products span all 6 defined categories",
+        "Each product record includes id, name, description, category, price, stock, and imageFilename"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a shopping cart in the backend: allow adding items (with quantity), removing items, updating quantities, and clearing the cart. Persist cart state per anonymous session (use a simple principal-based or session key approach).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "addToCart(productId, quantity) increases cart item quantity",
+        "removeFromCart(productId) removes the item from cart",
+        "updateCartItem(productId, quantity) sets a specific quantity",
+        "getCart() returns current cart items with product details and line totals",
+        "clearCart() empties the cart",
+        "Cart total is calculated correctly"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement order placement in the backend: a placeOrder() call that converts the current cart into a saved order record with order date, items snapshot, and total amount. Return order confirmation details.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "placeOrder() creates a new order record from the current cart",
+        "Order record includes order ID, timestamp, list of items with prices, and total",
+        "Cart is cleared after a successful order",
+        "getOrders() query returns past orders"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a product listing page as the home page with a category filter sidebar/tab bar. Display product cards showing product image, name, category badge, price, and an Add to Cart button. Support searching products by name.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "school se related item ho"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page shows all products in a responsive grid",
+        "Category filter tabs/sidebar allows filtering by each category",
+        "Search bar filters products by name in real time",
+        "Each product card shows image, name, category, price, and Add to Cart button",
+        "Clicking Add to Cart updates the cart count in the header"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a shopping cart page/drawer that lists all cart items with their quantity controls (increment, decrement, remove), shows line item totals, and displays the cart grand total. Include a Proceed to Checkout button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cart page lists all added items with product name, unit price, quantity, and line total",
+        "Quantity can be incremented or decremented per item",
+        "Items can be individually removed",
+        "Grand total is displayed and updates reactively",
+        "Proceed to Checkout button is visible and navigates to checkout"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a checkout and order summary page. Show a review of cart items, total amount, and a Place Order button. On successful order placement, display an order confirmation screen with the order ID and a Continue Shopping button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout page shows final list of items and total before placing order",
+        "Place Order button calls the backend placeOrder() function",
+        "Order confirmation screen displays the order ID and timestamp",
+        "Continue Shopping button returns the user to the product listing page"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a vibrant, school-themed visual design: warm cream/off-white background with accents in forest green and golden yellow, rounded card components, playful but clean typography, and a consistent header with the shop name, cart icon with item count, and navigation links.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette uses cream/off-white background, forest green primary, golden yellow accent",
+        "Header is present on all pages with shop logo/name, cart icon showing item count",
+        "Product cards and buttons are consistently styled with rounded corners",
+        "Typography is legible and consistent across all pages",
+        "Layout is responsive and usable on both desktop and mobile viewports"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Render generated product category illustration images from frontend/public/assets/generated as static assets on the product listing page — one banner image for each major category.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Category images are loaded from /assets/generated/ path",
+        "Each category section or card uses its corresponding generated image"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in a single Motoko actor in backend/main.mo",
+    "Do not use external databases or cloud services",
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "User authentication or login",
+    "Payment gateway integration",
+    "Real-time inventory sync or push notifications",
+    "Product reviews or ratings",
+    "Admin dashboard for managing products"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Flat-lay illustration of colorful notebooks and diaries stacked neatly (category-notebooks.dim_400x300.png)",
+      "Flat-lay illustration of pens, pencils, and markers in a pencil case (category-pens.dim_400x300.png)",
+      "Flat-lay illustration of a geometry set with compass, protractor, and ruler (category-geometry.dim_400x300.png)",
+      "Illustration of a bright colorful school backpack (category-bags.dim_400x300.png)",
+      "Flat-lay illustration of art supplies including paint, brushes, and sketch pads (category-art.dim_400x300.png)",
+      "Flat-lay illustration of erasers, sharpeners, and small stationery accessories (category-erasers.dim_400x300.png)",
+      "Wide banner illustration of a cheerful school stationery shop storefront with colorful items displayed (shop-hero-banner.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}
